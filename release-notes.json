@@ -1,9 +1,10 @@
 {
-  "version": "2026.12.15.1",
+  "version": "2026.12.15.2",
   "date": "2026-12-15",
   "notes": [
     "Add cards in a review queue, then save up to 200 entries together.",
     "Assign selected queued cards to binders in bulk and set copies and purchase prices before saving.",
-    "Search printings with card images and an optional set-code filter."
+    "Search printings with card images and an optional set-code filter.",
+    "Search results show the selected finish\u2019s current estimated USD price."
   ]
 }
