@@ -99,7 +99,7 @@ jobs:
         run: |
           python scripts/supabase_sync.py
           mkdir _site
-          cp index.html jacob.html app.js market.js insights.js discord-ui.js supabase-client.js supabase-ui.js analytics.js features.js release-notes.json supabase-config.json styles.css _site/
+          cp index.html jacob.html app.js market.js insights.js discord-ui.js supabase-client.js supabase-ui.js analytics.js features.js bulk-add.js release-notes.json supabase-config.json styles.css _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

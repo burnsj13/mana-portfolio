@@ -20,6 +20,11 @@ let patchAllowed=true;const fetcher=async(url,options)=>{calls.push({url,options
  persist=false;browserStore.setItem('session','TAB_TOKEN');assert.equal(remembered.size,0);assert.equal(temporary.get('session'),'TAB_TOKEN');browserStore.removeItem('session');assert.equal(temporary.size,0);
  const data=await client.load();assert.equal(data.cards.length,501);assert.equal(data.cards[0].n,"Urza's Saga");
  await client.saveCard(card);await client.saveCard({...card,entry_id:id});await client.removeCard(id);await client.saveSettings({version:1,alerts:{},watchlist:[]});
+ await client.addCards([{...card,entry_id:id,q:4,binder:'Blue binder'}]);
+ assert(calls.at(-1).url.includes('on_conflict=entry_id'));assert.equal(JSON.parse(calls.at(-1).options.body)[0].collection,'main');assert.equal(JSON.parse(calls.at(-1).options.body)[0].payload.q,4);assert(calls.at(-1).options.headers.Prefer.includes('ignore-duplicates'));
+ await assert.rejects(client.addCards([{...card,entry_id:id},{...card,entry_id:id}]),/duplicate batch/);
+ await assert.rejects(client.addCards([{...card,entry_id:id,q:0}]),/Invalid card/);
+ await assert.rejects(client.addCards([]),/between 1 and 200/);
  for(const call of calls.filter(c=>c.url.includes('/rest/')))assert.equal(call.options.headers.Authorization,'Bearer ACCESS');
  await client.asset('history/2026-10.json');assert(calls.at(-1).url.endsWith('/main/history/2026-10.json'));
  await client.activity(25);assert(calls.at(-1).url.includes('collection=eq.main&select=*&order=id.desc&limit=25&id=lt.25'));

@@ -1,5 +1,7 @@
 # Supabase accounts and private collection data
 
+The collection editor supports a review queue of up to 200 entries: search by name/Scryfall query with an optional set code, inspect printing images, choose finishes, queue cards across searches, edit quantities and costs, select groups and assign binders, then save the complete batch. Existing entries stay separate. Queues remain in the current tab until saved; reloading discards unfinished work. Batch retries reuse entry IDs to avoid duplicate additions after interrupted responses. No database migration is needed for bulk entry.
+
 New dashboard features: update health, weekly price breakdown, collection activity and individual card history. See [update setup and Discord patch notes](supabase/UPDATES.md); activity logging requires the new SQL migration.
 
 Discord graph buttons now use a public Supabase function, with no GitHub token or sign-in required to send. See [Discord setup](supabase/DISCORD.md). Scheduled price checks send complete graph/change summaries at 7 AM and 7 PM America/New_York even when no alert threshold is met.
